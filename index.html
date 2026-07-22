@@ -3,90 +3,254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSC Print</title>
-
-    <!-- External CSS Link -->
+    <title>CSC Print - Professional Printing Portal</title>
+    
+    <!-- CSS File Link -->
     <link rel="stylesheet" href="assets/style.css">
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header Styling */
         header {
-            background: #0d6efd;
+            background: linear-gradient(135deg, #0d6efd, #004085);
             color: white;
-            padding: 20px;
+            padding: 25px 15px;
             text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Navigation Bar */
         nav {
             background: #ffffff;
-            padding: 10px;
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         nav a {
             text-decoration: none;
-            margin: 10px;
-            color: #0d6efd;
-            font-weight: bold;
+            color: #495057;
+            padding: 8px 16px;
+            margin: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
         }
 
-        .hero {
-            padding: 50px;
+        nav a:hover, nav a.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* Section Title */
+        .section-title {
             text-align: center;
+            margin-bottom: 25px;
         }
 
-        .hero h1 {
-            font-size: 40px;
+        .section-title h2 {
+            font-size: 24px;
+            color: #212529;
         }
 
-        .btn {
+        .section-title p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* Tools Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e9ecef;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: #0d6efd;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .card-btn {
+            display: inline-block;
+            text-decoration: none;
             background: #0d6efd;
             color: white;
-            padding: 12px 25px;
-            border-radius: 5px;
-            text-decoration: none;
+            padding: 8px 18px;
+            font-size: 13px;
+            border-radius: 4px;
+            font-weight: 600;
         }
 
+        .card-btn:hover {
+            background: #0b5ed7;
+        }
+
+        /* Footer */
         footer {
             margin-top: 50px;
-            background: #222;
-            color: white;
-            padding: 15px;
+            background: #212529;
+            color: #adb5bd;
             text-align: center;
+            padding: 20px;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <h1>🌐 CSC Print</h1>
-        <p>Professional Online Printing Portal</p>
+        <h1>🌐 CSC Print Portal</h1>
+        <p>Fast, Professional & Automatic Printing Services</p>
     </header>
 
+    <!-- Navigation -->
     <nav>
-        <a href="#">Home</a>
-        <a href="#">Passport Photo</a>
-        <a href="#">Aadhaar Print</a>
-        <a href="#">PAN Print</a>
-        <a href="#">PDF Tools</a>
+        <a href="#" class="active">🏠 Dashboard</a>
+        <a href="#">📷 Passport Photo</a>
+        <a href="#">🪪 Aadhaar Print</a>
+        <a href="#">💳 PAN Print</a>
+        <a href="#">🗳️ Voter ID</a>
+        <a href="#">📄 PDF Tools</a>
     </nav>
 
-    <div class="hero">
-        <h1>Welcome to CSC Print</h1>
-        <p>भारत का आधुनिक CSC Printing Portal</p>
-        <a class="btn" href="#">Start Now</a>
+    <!-- Main Dashboard Section -->
+    <div class="container">
+        
+        <div class="section-title">
+            <h2>Our Smart Services</h2>
+            <p>अपनी सुविधा अनुसार नीचे दिए गए टूल्स का उपयोग करें</p>
+        </div>
+
+        <div class="grid-container">
+            
+            <!-- Passport Photo Maker -->
+            <div class="card">
+                <div class="icon">📷</div>
+                <h3>Passport Photo Maker</h3>
+                <p>1-Click में A4 या 4x6 शीट पर पासपोर्ट साइज़ फोटो तैयार करें।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- Aadhaar Print -->
+            <div class="card">
+                <div class="icon">🪪</div>
+                <h3>Aadhaar Print</h3>
+                <p>Aadhaar PDF लोड करें और 1-Click कार्ड लेआउट प्राप्त करें।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- PAN Print -->
+            <div class="card">
+                <div class="icon">💳</div>
+                <h3>PAN Print</h3>
+                <p>e-PAN PDF से सही साइज़ में प्रिंट के लिए कार्ड जेनरेट करें।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- Voter ID Print -->
+            <div class="card">
+                <div class="icon">🗳️</div>
+                <h3>Voter ID Print</h3>
+                <p>Voter Card PDF को सही PVC फ्रेम में ऑटो-सेट करें।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- Driving Licence Print -->
+            <div class="card">
+                <div class="icon">🚗</div>
+                <h3>Driving Licence</h3>
+                <p>DL PDF को तुरंत HD PVC प्रिंट साइज़ में बदलें।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- PDF Tools -->
+            <div class="card">
+                <div class="icon">📄</div>
+                <h3>PDF Tools</h3>
+                <p>PDF Merge, Split, Crop और Compress करने के टूल्स।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+            <!-- Image Tools -->
+            <div class="card">
+                <div class="icon">🖼️</div>
+                <h3>Image Tools</h3>
+                <p>फोटो रिसाइज़, बैकग्राउंड चेंज और एन्हांसमेंट टूल्स।</p>
+                <a href="#" class="card-btn">Open Tool</a>
+            </div>
+
+        </div>
     </div>
 
+    <!-- Footer -->
     <footer>
-        <p>Copyright © 2026 Global CSC Print</p>
+        <p>Copyright © 2026 Global CSC Print | All Rights Reserved</p>
     </footer>
 
-    <!-- External JavaScript Link -->
+    <!-- JavaScript Link -->
     <script src="assets/script.js"></script>
 
 </body>
